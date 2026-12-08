@@ -1,0 +1,50 @@
+Morak Agent
+Copyright 2026 Morak Agent contributors
+
+Morak Agent is a fork of "叠号" (multi-agent-account-manager),
+Copyright 2026 ldjx7, licensed under the Apache License, Version 2.0
+(see LICENSE). The original project is available at:
+https://github.com/ldjx7/multi-agent-account-manager
+
+Changes made in this fork (Morak Agent):
+
+- Muse-only: all other AI services (Hark, Cue, ChatGPT Dot, Xiaodou)
+  and their Rust protocol modules were deleted; the app serves Muse
+  accounts only. Group chat was KEPT and still works for Muse accounts.
+- Desktop code removed (macOS, Windows, tray, global shortcuts, iOS
+  build jobs, relay-worker). Android-only build via GitHub Actions.
+- Per-account proxy: manual proxy fields, automatic US/Mexico pools with
+  failover and latency test, authenticated proxies via the local bridge,
+  and a built-in free US/Mexico proxy list with an Indonesian risk warning.
+- UI replaced with a Telegram-style, iOS-glass, mobile-first interface
+  (ported from the muse-manager.html reference), 100% Bahasa Indonesia
+  by default (English also available), with quota rings, account
+  recommendations, and a quota-reset countdown.
+- Group admin commander: one Muse account acts as admin, assigns roles,
+  controls turn-taking and topics, standardizes/locks the character,
+  runs templates, voting, debates, fact-checking, and role rotation.
+- Gallery + ACC workflow: members submit text work, the admin approves
+  (ACC) or requests revision; finished video clips are imported from
+  outside the group.
+- Extra features: auto group summary, auto-switch on quota exhaustion,
+  quota reminders and daily/weekly limits, app lock (PIN/fingerprint),
+  quick commands and "/" commands, ask-all-accounts, cross-account
+  search, scheduled messages, usage statistics, one-tap translation,
+  quota-saving and deep-answer modes, voice input, answer ratings,
+  manual backup, move-to-new-phone, storage manager, in-chat search,
+  broken-session warnings, extra gestures, manual "Tambah Web" website
+  sessions, social-media monitoring, and native Android feel
+  (notifications, swipe-back, system Back navigation, haptics).
+- Updater fully disabled: the app never checks for, downloads, or
+  installs upstream releases and can never overwrite itself with the
+  original 叠号 releases. The self-install path was removed entirely:
+  the Rust helper, the Kotlin download-and-install method, and the
+  REQUEST_INSTALL_PACKAGES permission are all gone.
+- Identity: renamed to "Morak Agent", application ID com.morak.agent,
+  launcher icon replaced with the approved Morak Agent v4 logo
+  (flowing Muse M, blue-to-cyan gradient, three people silhouettes,
+  dark navy background, no chat bubble), desktop tray strings and
+  app-data paths renamed to com.morak.agent, stale updater/community
+  permission files removed.
+- Community/QR features and the upstream release manifest (latest.json)
+  were removed.
